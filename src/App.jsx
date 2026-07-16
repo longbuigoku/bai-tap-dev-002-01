@@ -2,7 +2,7 @@ function App() {
   return (
     <>
       <h1>React Vite Homework</h1>
-      <p>Hello Mentor!</p>
+      <h2>Feature Header</h2>
     </>
   );
 }
