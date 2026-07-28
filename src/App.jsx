@@ -1,10 +1,18 @@
-function App() {
+import React from 'react';
+import { Navbar } from './components/Navbar';
+import { HeroSection } from './components/HeroSection';
+import { TopMomentsSection } from './components/TopMomentsSection';
+import { OnPitchImpactSection } from './components/OnPitchImpactSection';
+import { FooterSection } from './components/FooterSection';
+
+export default function App() {
   return (
-    <>
-      <h1>React Vite Homework</h1>
-      <p>Hello Mentor!</p>
-    </>
+    <div className="min-h-screen bg-surface text-ink font-hanken selection:bg-primary selection:text-white">
+      <Navbar />
+      <HeroSection />
+      <TopMomentsSection />
+      <OnPitchImpactSection />
+      <FooterSection />
+    </div>
   );
 }
-
-export default App;

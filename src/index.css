@@ -1,111 +1,184 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* ============================================================
+   DESIGN TOKENS
+   Declared via Tailwind v4 @theme — these become CSS variables
+   (e.g. --color-primary → var(--color-primary))
+   and Tailwind utility classes (e.g. bg-primary, text-primary).
+   ============================================================ */
+@theme {
+    /* --- Colors --- */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    /* Brand / Primary */
+    --color-primary: #ad0004;
+    /* Arsenal red — main brand color        */
+    --color-primary-hover: #db0007;
+    /* Lighter red — hover/active state       */
+    --color-primary-dark: #930003;
+    /* Darker red — scrollbar hover, accents  */
+    --color-primary-tint: #ffebe8;
+    /* Pale blush — icon bg, badge bg         */
+    --color-primary-warm: #e8bcb6;
+    /* Warm pink — borders, dividers          */
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+    /* Neutrals */
+    --color-ink: #1a1c1c;
+    /* Near-black — headings, body text       */
+    --color-muted: #5e3f3a;
+    /* Warm brown-gray — secondary text       */
+    --color-surface: #f9f9f9;
+    /* Off-white — page background            */
+    --color-surface-alt: #f3f3f4;
+    /* Slightly darker surface — section bg   */
+    --color-footer-bg: #eeeeee;
+    /* Light gray — footer background         */
+    --color-border: #e2e2e2;
+    /* Soft gray — borders, dividers          */
+    --color-muted-bg: #e8e8e8;
+    /* Mid gray — progress bar tracks, chips  */
+    --color-scrollbar-track: #f1f1f1;
+    /* Scrollbar track                        */
+
+    /* --- Font Families --- */
+    --font-anton: 'Anton', sans-serif;
+    /* Display / headings  */
+    --font-hanken: 'Hanken Grotesk', sans-serif;
+    /* Body / UI text      */
+}
+
+/* ============================================================
+   UTILITY CLASSES — font shorthands
+   ============================================================ */
+@layer utilities {
+    .font-anton {
+        font-family: var(--font-anton);
+    }
+
+    .font-hanken {
+        font-family: var(--font-hanken);
+    }
+
+    /* Typography scale */
+    .font-display-xl {
+        font-family: var(--font-anton);
+        font-size: 120px;
+        line-height: 110px;
+        letter-spacing: -0.02em;
+        font-weight: 400;
+    }
+
+    .font-headline-lg {
+        font-family: var(--font-anton);
+        font-size: 80px;
+        line-height: 72px;
+        letter-spacing: -0.01em;
+        font-weight: 400;
+    }
+
+    .font-headline-lg-mobile {
+        font-family: var(--font-anton);
+        font-size: 56px;
+        line-height: 52px;
+        font-weight: 400;
+    }
+
+    .font-stat-value {
+        font-family: var(--font-hanken);
+        font-size: 48px;
+        line-height: 100%;
+        font-weight: 800;
+    }
+
+    .font-stat-label {
+        font-family: var(--font-hanken);
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+    }
+
+    .font-body-md {
+        font-family: var(--font-hanken);
+        font-size: 18px;
+        line-height: 28px;
+        font-weight: 400;
+    }
+
+    .font-label-caps {
+        font-family: var(--font-hanken);
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.2em;
+        font-weight: 700;
+    }
+}
+
+/* ============================================================
+   GLOBAL STYLES
+   ============================================================ */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.ghost-number {
+    user-select: none;
+    pointer-events: none;
+    transition: transform 0.15s ease-out;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-dark);
+}
+
+/* ============================================================
+   COMPONENTS
+   Reusable abstractions for UI elements using @apply
+   ============================================================ */
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white font-bold px-8 py-4 rounded-full flex items-center justify-center gap-2 hover:bg-primary-hover transition-all shadow-md hover:shadow-lg scale-95 active:scale-90 hover:scale-100 cursor-pointer;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  
+  .btn-primary-sm {
+    @apply bg-primary text-white px-6 py-2.5 rounded-full font-bold scale-95 hover:scale-100 active:scale-90 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg hover:bg-primary-hover;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  .btn-secondary {
+    @apply border border-primary-warm text-ink font-bold px-8 py-4 rounded-full flex items-center justify-center gap-2 hover:bg-border/30 transition-all cursor-pointer scale-95 hover:scale-100;
   }
-}
 
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  .btn-icon {
+    @apply w-10 h-10 rounded-full flex items-center justify-center text-ink hover:text-primary transition-colors cursor-pointer;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+  .bento-card {
+    @apply bg-white p-8 rounded-xl border border-primary-warm/20 shadow-sm hover:shadow-md transition-all;
   }
-}
-p {
-  margin: 0;
-}
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  .section-badge {
+    @apply font-hanken text-[14px] font-bold text-primary uppercase tracking-[0.2em];
+  }
 }
