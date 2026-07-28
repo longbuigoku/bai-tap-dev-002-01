@@ -1,18 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ExternalLink, Eye, Trophy } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { FilterPill } from './ui/FilterPill';
 import { GALLERY_MOMENTS } from '../data/merinoData';
 
 export const TopMomentsSection = () => {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-
-  const categories = ['All', 'Goal', 'Match', 'Trophy', 'Training'];
-
-  const filteredMoments =
-    selectedCategory === 'All'
-      ? GALLERY_MOMENTS
-      : GALLERY_MOMENTS.filter((m) => m.category === selectedCategory);
+  const filteredMoments = GALLERY_MOMENTS;
 
   const mainMoment = GALLERY_MOMENTS[0];
 
@@ -20,42 +12,29 @@ export const TopMomentsSection = () => {
     <section id="gallery" className="px-5 md:px-20 py-20 bg-surface">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div className="flex flex-row items-end justify-between mb-10 gap-6">
           <div className="space-y-2">
             <span className={cn("section-badge")}>
               Gallery
             </span>
-            <h2 className="font-anton text-5xl md:text-7xl text-ink uppercase tracking-tight">
+            <h2 className="font-anton text-4xl md:text-7xl text-ink uppercase tracking-tight">
               Top Moments
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Category Filter Pills */}
-            <div className="flex items-center gap-1.5 bg-border/60 p-1 rounded-full text-xs font-bold font-hanken">
-              {categories.map((cat) => (
-                <FilterPill
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  active={selectedCategory === cat}
-                >
-                  {cat}
-                </FilterPill>
-              ))}
-            </div>
-
             <button className="flex items-center gap-2 text-sm font-bold text-ink hover:text-primary transition-colors group">
-              <span className="border-b border-ink/30 group-hover:border-primary">View all moments</span>
-              <ExternalLink size={16} className="text-muted group-hover:text-primary transition-colors" />
+              <span className="group-hover:underline group-hover:underline-offset-6 text-primary text-nowrap">View Gallery</span>
+              <ExternalLink size={16} className="text-primary group-hover:text-primary transition-colors" />
             </button>
           </div>
         </div>
 
         {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
           {/* Main Hero Moment Card (Spans 2 Columns) */}
           <div
-            className="md:col-span-2 aspect-square rounded-xl overflow-hidden bg-muted-bg relative group cursor-pointer border border-primary-warm/30 shadow-sm hover:shadow-xl transition-all duration-300"
+            className="md:col-span-4 lg:col-span-3 aspect-square rounded-xl overflow-hidden bg-muted-bg relative group cursor-pointer border border-primary-warm/30 shadow-sm hover:shadow-xl transition-all duration-300 h-full w-full"
           >
             <img
               src={mainMoment.imageUrl}
@@ -90,30 +69,31 @@ export const TopMomentsSection = () => {
             </div>
           </div>
 
-          {/* Secondary Grid Items */}
-          {filteredMoments.slice(1, 3).map((moment, index) => (
-            <div
-              key={moment.id}
-              className={`group relative overflow-hidden rounded-xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 bg-white ${index === 0 ? 'md:col-span-2 md:row-span-2' : ''
-                }`}
-            >
-              <img
-                src={moment.imageUrl}
-                alt={moment.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                <span className="text-[10px] bg-white/20 backdrop-blur-md px-2 py-0.5 rounded uppercase font-bold text-white mb-1 inline-block">
-                  {moment.category}
-                </span>
-                <h4 className="font-anton text-lg uppercase leading-tight line-clamp-2">
-                  {moment.title}
-                </h4>
+          {/* Secondary Grid Items Wrapper */}
+          <div className="md:col-span-2 lg:col-span-3 flex flex-col lg:flex-row gap-5">
+            {filteredMoments.slice(1, 3).map((moment) => (
+              <div
+                key={moment.id}
+                className="group relative overflow-hidden rounded-xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 bg-white flex-1 h-1/2"
+              >
+                <img
+                  src={moment.imageUrl}
+                  alt={moment.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                  <span className="text-[10px] bg-white/20 backdrop-blur-md px-2 py-0.5 rounded uppercase font-bold text-white mb-1 inline-block">
+                    {moment.category}
+                  </span>
+                  <h4 className="font-anton text-lg uppercase leading-tight line-clamp-2">
+                    {moment.title}
+                  </h4>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
 
           {/* If there are fewer than 3 secondary items, render placeholder feature cards */}
           {filteredMoments.length < 3 &&

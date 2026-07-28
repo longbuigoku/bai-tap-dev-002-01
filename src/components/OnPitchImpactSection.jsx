@@ -1,13 +1,12 @@
-import React, { useState } from 'react';
-import { BarChart3, Activity, ShieldCheck, Zap, Sparkles, Sliders } from 'lucide-react';
+import React from 'react';
+import { BarChart3, ShieldCheck, Zap, Sparkles } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { FilterPill } from './ui/FilterPill';
+import { RiFootballLine } from 'react-icons/ri';
+
 import { ACTION_SHOT_IMAGE } from '../data/merinoData';
 
 export const OnPitchImpactSection = () => {
-  const [activeCompetition, setActiveCompetition] = useState('PL');
-  const [activeHeatmapZone, setActiveHeatmapZone] = useState('all');
-
+  const activeCompetition = 'PL';
   const compData = {
     PL: {
       aerialPercentile: 92,
@@ -15,7 +14,7 @@ export const OnPitchImpactSection = () => {
       passCompletion: '89%',
       pressurePasses: '94.2%',
       duelsWon: '6.8 / 90min',
-      defensiveText: 'Exceptional positioning during high-press turnovers in Premier League matches.',
+      defensiveText: 'Exceptional positioning during high-press turnovers.',
     },
     UCL: {
       aerialPercentile: 96,
@@ -55,28 +54,6 @@ export const OnPitchImpactSection = () => {
             <p className="text-muted max-w-xs text-left md:text-right font-hanken text-sm">
               A breakdown of technical dominance across top-tier competitions.
             </p>
-
-            {/* Competition Switcher */}
-            <div className="flex items-center gap-1 bg-border p-1 rounded-full text-xs font-bold font-hanken">
-              <FilterPill
-                onClick={() => setActiveCompetition('PL')}
-                active={activeCompetition === 'PL'}
-              >
-                Premier League 24/25
-              </FilterPill>
-              <FilterPill
-                onClick={() => setActiveCompetition('UCL')}
-                active={activeCompetition === 'UCL'}
-              >
-                Champions League
-              </FilterPill>
-              <FilterPill
-                onClick={() => setActiveCompetition('EURO')}
-                active={activeCompetition === 'EURO'}
-              >
-                Euro 2024
-              </FilterPill>
-            </div>
           </div>
         </div>
 
@@ -89,35 +66,7 @@ export const OnPitchImpactSection = () => {
                 <span className="bg-primary-hover text-primary-tint px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                   Field Coverage
                 </span>
-                <div className="flex items-center gap-1 bg-gray-100 p-0.5 rounded-lg text-[11px] font-bold">
-                  <button
-                    onClick={() => setActiveHeatmapZone('all')}
-                    className={cn(
-                      "px-2 py-0.5 rounded",
-                      activeHeatmapZone === 'all' ? "bg-ink text-white" : "text-gray-600"
-                    )}
-                  >
-                    All Pitch
-                  </button>
-                  <button
-                    onClick={() => setActiveHeatmapZone('defensive')}
-                    className={cn(
-                      "px-2 py-0.5 rounded",
-                      activeHeatmapZone === 'defensive' ? "bg-ink text-white" : "text-gray-600"
-                    )}
-                  >
-                    Defensive 3rd
-                  </button>
-                  <button
-                    onClick={() => setActiveHeatmapZone('attacking')}
-                    className={cn(
-                      "px-2 py-0.5 rounded",
-                      activeHeatmapZone === 'attacking' ? "bg-ink text-white" : "text-gray-600"
-                    )}
-                  >
-                    Opponent Box
-                  </button>
-                </div>
+
               </div>
               <BarChart3 className="text-primary" size={24} />
             </div>
@@ -133,22 +82,12 @@ export const OnPitchImpactSection = () => {
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 border-2 border-white/40 rounded-full"></div>
 
               {/* Heatmap Heat Spots */}
-              <div
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-500 bg-[radial-gradient(circle_at_35%_50%,var(--color-primary)_0%,transparent_45%)]",
-                  activeHeatmapZone === 'all' || activeHeatmapZone === 'defensive' ? "opacity-80" : "opacity-20"
-                )}
-              />
-              <div
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-500 bg-[radial-gradient(circle_at_65%_40%,var(--color-primary)_0%,transparent_40%)]",
-                  activeHeatmapZone === 'all' || activeHeatmapZone === 'attacking' ? "opacity-80" : "opacity-20"
-                )}
-              />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_50%,var(--color-primary)_0%,transparent_45%)] opacity-80" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_40%,var(--color-primary)_0%,transparent_40%)] opacity-80" />
               <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_50%_60%,var(--color-primary-hover)_0%,transparent_35%)]" />
 
-              <div className="absolute bottom-4 left-4 font-hanken text-xs font-bold text-ink/40 tracking-widest uppercase">
-                HEATMAP 24/25 • {activeCompetition} SEASON
+              <div className="absolute bottom-4 left-4 font-hanken text-4xl font-bold text-ink/20 tracking-widest uppercase">
+                HEATMAP 24/25
               </div>
             </div>
 
@@ -161,7 +100,7 @@ export const OnPitchImpactSection = () => {
                   {currentStats.defensiveText}
                 </p>
               </div>
-              <span className="font-hanken font-extrabold text-3xl text-primary">
+              <span className="font-hanken font-normal text-4xl text-primary">
                 Top 1%
               </span>
             </div>
@@ -170,8 +109,8 @@ export const OnPitchImpactSection = () => {
           {/* Bento Card 2: Aerial Prowess */}
           <div className={cn("bento-card", "flex flex-col justify-between")}>
             <div>
-              <div className="w-12 h-12 rounded-full bg-primary-tint flex items-center justify-center text-primary mb-4">
-                <Activity size={24} />
+              <div className="w-12 h-12 rounded-full flex items-center justify-center text-primary mb-4">
+                <RiFootballLine size={48} />
               </div>
               <h3 className="font-anton text-4xl uppercase mb-2 text-ink">
                 Aerial Prowess
@@ -182,18 +121,14 @@ export const OnPitchImpactSection = () => {
             </div>
 
             <div className="pt-8 space-y-3">
-              <div className="flex justify-between text-xs font-bold font-hanken">
-                <span className="text-muted">Duels Won Rate</span>
-                <span className="text-primary">{currentStats.duelsWon}</span>
-              </div>
               <div className="w-full bg-muted-bg h-3 rounded-full overflow-hidden">
                 <div
                   className="bg-primary h-full transition-all duration-700 rounded-full"
                   style={{ width: `${currentStats.aerialPercentile}%` }}
                 ></div>
               </div>
-              <div className="flex justify-between font-hanken text-[11px] font-bold text-muted">
-                <span>League Average (48%)</span>
+              <div className="flex justify-between font-hanken text-[11px] font-normal text-muted">
+                <span>League Average</span>
                 <span>{currentStats.aerialPercentile}th Percentile</span>
               </div>
             </div>
@@ -206,26 +141,22 @@ export const OnPitchImpactSection = () => {
                 <h3 className="font-anton text-4xl uppercase tracking-wide">
                   Ball Mastery
                 </h3>
-                <ShieldCheck size={28} className="text-white/80" />
               </div>
               <p className="text-primary-tint/90 text-sm mt-2 font-hanken">
-                Pass completion rate under high-pressure opposition scenarios.
+                Pass completion rate under high-pressure scenarios.
               </p>
             </div>
 
-            <div className="my-6">
-              <div className="text-[76px] font-anton leading-none tracking-tight">
+            <div className="mt-6">
+              <div className="text-[76px] font-hanken leading-none tracking-tight">
                 {currentStats.passCompletion}
               </div>
-              <p className="text-xs text-white/80 font-hanken font-bold mt-1">
-                Forward Pass Accuracy: {currentStats.pressurePasses}
-              </p>
             </div>
           </div>
 
           {/* Bento Card 4: Precision Engine (2 cols) */}
           <div className={cn("bento-card", "md:col-span-2 overflow-hidden relative group")}>
-            <div className="flex flex-col sm:flex-row items-center gap-6">
+            <div className="flex flex-row items-center gap-6">
               <div className="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0 rounded-full border-4 border-primary p-1 shadow-md">
                 <img
                   src={ACTION_SHOT_IMAGE}
@@ -236,12 +167,11 @@ export const OnPitchImpactSection = () => {
 
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-hanken font-extrabold text-xl uppercase italic text-ink">
+                  <h3 className="font-hanken font-extrabold text-xl uppercase text-ink">
                     Precision Engine
                   </h3>
-                  <Sparkles size={16} className="text-primary" />
                 </div>
-                <p className="text-muted text-sm mt-2 font-hanken italic leading-relaxed">
+                <p className="text-muted text-sm mt-2 font-hanken leading-relaxed">
                   "The orchestrator of the Arsenal midfield, providing the perfect
                   balance between defensive solidity and creative spark."
                 </p>
@@ -252,9 +182,6 @@ export const OnPitchImpactSection = () => {
                   </span>
                   <span className="bg-muted-bg text-ink px-3 py-1 rounded text-[11px] font-bold uppercase tracking-wider">
                     IQ: MAX
-                  </span>
-                  <span className="bg-primary-tint text-primary px-3 py-1 rounded text-[11px] font-bold uppercase tracking-wider">
-                    LEFT-FOOT SPECIALIST
                   </span>
                 </div>
               </div>

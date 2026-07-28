@@ -13,16 +13,19 @@ export const FooterSection = () => {
   };
 
   return (
-    <footer className="bg-footer-bg text-muted font-hanken text-base grid grid-cols-1 md:grid-cols-2 gap-12 px-5 md:px-20 py-24 w-full relative overflow-hidden border-t border-border">
+    <footer className="bg-border text-muted font-hanken text-base grid grid-cols-1 md:grid-cols-2 gap-12 px-5 md:px-20 py-24 w-full relative border-t border-border">
       {/* Ghost Background Text */}
-      <div className="font-anton text-[100px] sm:text-[140px] md:text-[180px] opacity-5 absolute -top-10 left-10 hidden lg:block select-none pointer-events-none text-ink leading-none whitespace-nowrap">
+      <div className="hidden md:block font-anton text-[40px] md:text-[80px] opacity-5 absolute -top-10 left-4 md:left-20 select-none pointer-events-none text-ink leading-none whitespace-nowrap">
         MIKEL MERINO
       </div>
 
       {/* Left Column */}
       <div className="space-y-6 relative z-10">
+      <div className="block md:hidden font-anton text-[60px] opacity-5 select-none pointer-events-none text-ink leading-none whitespace-nowrap">
+        MIKEL MERINO
+      </div>
         <div className="space-y-4">
-          <p className={cn("section-badge")}>
+          <p className={cn("section-badge", "text-ink")}>
             Connect with Merino
           </p>
 
@@ -41,7 +44,7 @@ export const FooterSection = () => {
             />
           </div>
 
-          <p className="max-w-xs mt-8 text-sm text-muted font-hanken">
+          <p className="max-w-xs text-sm text-muted font-hanken">
             © 2024 Mikel Merino. All rights reserved. Professional Midfielder.
           </p>
         </div>
@@ -89,14 +92,6 @@ export const FooterSection = () => {
           </TextLink>
           <TextLink>
             Contact Media
-          </TextLink>
-          <TextLink
-            href="https://www.rfef.es"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 pt-4 border-t border-border"
-          >
-            Spanish Football Federation <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
           </TextLink>
         </div>
       </div>

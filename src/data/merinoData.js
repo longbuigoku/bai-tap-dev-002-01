@@ -36,7 +36,7 @@ export const GALLERY_MOMENTS = [
     category: 'Trophy',
     date: 'July 14, 2024',
     opponent: 'European Championship',
-    imageUrl: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: 'https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2162028872-copy.jpg?c=original',
     caption: 'Lifting the Henri Delaunay trophy in Berlin with the Spanish national squad.',
     featured: true,
   },
